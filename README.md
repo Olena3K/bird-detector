@@ -86,7 +86,7 @@ Fine-tune `yolo26n.pt` on the dataset, copy the best checkpoint to `weights/best
 **Quick test (works right after cloning):** to run `train.py` smoothly, a small sample dataset is already included in `data/`. Please run it with **1 epoch**:
 
 ```bash
-python train.py --epochs 1
+python train.py --epochs 1 --data data_small/data.yaml
 ```
 
 **Full training** (requires the full dataset, see the Dataset section):
