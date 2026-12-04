@@ -1,25 +1,23 @@
-# Virtual environments
 .venv/
 venv/
 env/
 
-# Python cache & build artifacts
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
 .pytest_cache/
 
+# Ultralytics label caches (auto-generated inside data/, e.g. train.cache)
+*.cache
+
 # Dataset & Ultralytics training/validation outputs
 data/
 runs/
 
-# Pretrained base weights (keep fine-tuned weights/best.pt)
+# Pretrained base weights
 yolo26*.pt
-yolov8*.pt
-yolo11*.pt
 
-# macOS & IDE files
 .DS_Store
 .vscode/
 .idea/

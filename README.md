@@ -11,6 +11,10 @@ bird-detector/
 │   └── output.mp4         # Annotated output video with bounding boxes, labels, and confidence
 ├── weights/
 │   └── best.pt            # Best trained model checkpoint
+├── data_small/                  # Small sample dataset (50 train / 20 valid) for quick smoke tests
+│   ├── train/{images,labels}
+│   ├── valid/{images,labels}
+│   └── data.yaml
 ├── .gitignore
 ├── predict_video.py       # Frame-by-frame video inference script
 ├── README.md
@@ -63,13 +67,29 @@ pyyaml
 - **Task & Label Mapping:** Converted to a single detection class (`0: bird`).
 - **Validation Split Characteristics:** 170 validation images containing **2,011 ground-truth bird instances** (~11.8 birds per image on average), featuring many small, distant, or tightly clustered birds.
 
-To run training locally, download the dataset into `data/` so `data/data.yaml` points to `train/images` and `valid/images` with single-class labels (`nc: 1`, `names: ["bird"]`).
+### Sample dataset included in the repo
+
+To make the project runnable right after cloning, the repository includes a **small sample dataset** in `data/` (**50 training images and 20 validation images**, randomly picked from the full dataset, with single-class labels `nc: 1`, `names: ["bird"]`). It is meant for smoke tests only, so metrics from it will **not** match the table below.
+
+### Full dataset (to reproduce the reported metrics)
+
+1. Download the full dataset from Roboflow Universe (`zz-pmyka/bird-detection-ojnhy`) in **YOLO** format.
+2. Replace the contents of `data/` with it, so `data/data.yaml` points to `train/images` and `valid/images`.
+3. Run training with the full settings (`--epochs 30`).
 
 ## Usage
 
 ### 1. Training (`train.py`)
 
 Fine-tune `yolo26n.pt` on the dataset, copy the best checkpoint to `weights/best.pt`, and print validation metrics:
+
+**Quick test (works right after cloning):** to run `train.py` smoothly, a small sample dataset is already included in `data/`. Please run it with **1 epoch**:
+
+```bash
+python train.py --epochs 1
+```
+
+**Full training** (requires the full dataset, see the Dataset section):
 
 ```bash
 python train.py --epochs 30 --imgsz 640 --batch 16
